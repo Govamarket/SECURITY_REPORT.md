@@ -1,4 +1,4 @@
-# 🛡️ Wazuh SIEM Security & Threat Hunting Report
+#  Wazuh SIEM Security & Threat Hunting Report
 
 | Report Details | Value |
 | --- | --- |
