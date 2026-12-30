@@ -4,7 +4,7 @@
 **Wazuh Cluster:** `wazuh`  
 **Monitored Agents:** `window-logs`, `wazuh`  
 **Operating System:** `Windows 10`  
-**Analyst / Author:** Clinton Chidera
+**Analyst / Author:** `Clinton Chidera`
 **Prepared For:** Executive Management, IT Security Operations, & Internal/External Audit  
 **Repository Document:** `SECURITY_REPORT.md`     
 
