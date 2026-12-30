@@ -27,7 +27,7 @@ Over the 7-day monitoring period ending **December 30, 2026**, Wazuh SIEM contin
 | Severity Level | Event Count | Share of Total | Primary Detection Source | Audit Disposition |
 | :--- | :---: | :---: | :--- | :--- |
 | 🔴 **Critical** | 0 | 0.0% | — | No incidents recorded |
-| 🟠 **High** | 3 | 0.4% | Threat Intelligence (`url_domain` match) [0.1.3] | Triaged; pending endpoint process verification |
+| 🟠 **High** | 3 | 0.4% | Threat Intelligence (`static.okx` match) [0.1.3] | Triaged; pending endpoint process verification |
 | 🟡 **Medium** | 300 | 39.8% | File Integrity Monitoring (FIM) & System Events | Reviewed; baseline OS/service updates |
 | 🔵 **Low** | 372 | 49.4% | Windows Security & Registry Telemetry | Baseline operational activity |
 | ⚪ **Informational** | 78 | 10.4% | Routine Audit & Authentication Logs | Baseline operational activity |
