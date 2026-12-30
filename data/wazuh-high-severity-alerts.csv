@@ -1,0 +1,4 @@
+timestamp,severity,agent_name,rule_title,indicator_type,indicator_value,confidence
+2026-12-30T15:17:09.907184129Z,high,window-logs,Malicious URL or domain detected - okx.com,url_domain,okx.com,75
+2026-12-30T15:17:09.907233089Z,high,window-logs,Malicious URL or domain detected - okx.com,url_domain,okx.com,75
+2026-12-30T15:17:09.907299493Z,high,window-logs,Malicious URL or domain detected - okx.com,url_domain,okx.com,75
