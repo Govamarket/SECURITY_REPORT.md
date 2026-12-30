@@ -56,7 +56,7 @@ Over the 7-day monitoring period ending **December 30, 2026**, Wazuh SIEM contin
 * **Threat Context:** Threat intelligence feeds assign `okx.com` a **75% confidence score** [0.1.3] because attackers occasionally leverage legitimate crypto exchange infrastructure for phishing lures or unauthorized web-mining scripts.
 
 #### Threat Intelligence Verification (VirusTotal IOC)
-![VirusTotal Analysis for okx.com](./images/okx.PNG)
+![VirusTotal Analysis for okx.com](./okx.PNG)
 
 ---
 
@@ -75,5 +75,5 @@ Over the 7-day monitoring period ending **December 30, 2026**, Wazuh SIEM contin
 
 * **Chain of Custody & Integrity:** Telemetry was ingested directly from the `window-logs` Wazuh agent over encrypted TLS transport and exported verbatim from the Wazuh Indexer (`wazuh-alerts-*`) [0.1.3].
 * **Git Repository Security Notice:** Sensitive internal IP addresses and user credentials have been excluded from this summary report. Raw CSV exports containing internal host metadata should be stored in restricted audit storage rather than public Git branches.
-* **Supporting Evidence & Raw Telemetry:** Full lab alert export is included in this repository at [`data/wazuh-high-severity-alerts.csv`](./data/wazuh-high-severity-alerts.csv).
+* **Supporting Evidence & Raw Telemetry:** Full lab alert export is included in this repository at [`data/wazuh-high-severity-alerts.csv`](./data/wazuh-high-severity-alerts.csv). The supporting PDF is available at [`data/events-2026-12-30T16_15_41.357Z - events-2026-12-30T16_15_41.357Z.pdf`](./data/events-2026-12-30T16_15_41.357Z%20-%20events-2026-12-30T16_15_41.357Z.pdf).
 
