@@ -1,12 +1,14 @@
 # 🛡️ Wazuh SIEM Security & Threat Hunting Report
 
-**Reporting Period:** Last 7 Days (Ending December 30, 2026)  
-**Wazuh Cluster:** `wazuh`  
-**Monitored Agents:** `window-logs`, `wazuh`  
-**Operating System:** `Windows 10`  
-**Analyst / Author:** `Clinton Chidera`
-**Prepared For:** Executive Management, IT Security Operations, & Internal/External Audit  
-**Repository Document:** `SECURITY_REPORT.md`     
+| Report Details | Value |
+| --- | --- |
+| **Reporting Period** | Last 7 Days (Ending December 30, 2026) |
+| **Analyst / Author** | Clinton Chidera |
+| **Prepared For** | Executive Management, IT Security Operations, & Internal/External Audit |
+| **Wazuh Cluster** | `wazuh` |
+| **Monitored Agents** | `window-logs`, `wazuh` |
+| **Operating System** | `Windows 10` |
+| **Repository Document** | `SECURITY_REPORT.md` |
 
 ---
 
