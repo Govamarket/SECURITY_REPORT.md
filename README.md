@@ -58,12 +58,47 @@ Over the 7-day monitoring period ending **December 30, 2026**, Wazuh SIEM contin
 * **Burst Pattern:** All three alerts fired within **115 microseconds** (`15:17:09.907184` to `15:17:09.907299`) [0.1.3]. This micro-burst signature is characteristic of a web browser or application loading multiple parallel static assets (JavaScript, CSS, or images) from a CDN (`okx.com`) during a single page load.
 * **Threat Context:** Threat intelligence feeds assign `okx.com` a **75% confidence score** [0.1.3] because attackers occasionally leverage legitimate crypto exchange infrastructure for phishing lures or unauthorized web-mining scripts.
 
+#### MITRE ATT&CK® Framework Mapping
+| Tactic | Technique ID | Technique Name | Relevance to `okx.com` Event |
+| :--- | :--- | :--- | :--- |
+| **Command and Control** | `T1071.001` | Application Layer Protocol: Web Protocols | Potential use of web protocols for outbound communication with external infrastructure (`okx.com`); validate with endpoint/network logs. |
+| **Command and Control** | `T1102` | Web Service | Potential abuse of legitimate third-party web services/CDNs to blend malicious traffic with normal browsing. |
+| **Impact** | `T1496` | Resource Hijacking | Cryptocurrency domains are commonly associated with unauthorized browser-based cryptojacking scripts. |
+| **Initial Access** | `T1566.002` | Phishing: Spearphishing Link | Users clicking deceptive links pointing to lookalike or abused crypto exchange assets. |
+
 #### Threat Intelligence Verification (VirusTotal IOC)
 ![VirusTotal Analysis for okx.com](./okx.PNG)
 
 ---
 
-## 4. Remediation & Hardening Action Plan
+## 4. NIST Framework Alignment (For Audit & Governance)
+
+This incident lifecycle aligns with **NIST Cybersecurity Framework (CSF) 2.0** and **NIST SP 800-61 Rev. 2 (Computer Security Incident Handling Guide)**:
+
+| NIST Function / Phase | Control ID | Control Objective | Lab Execution & Evidence |
+| :--- | :---: | :--- | :--- |
+| **Detect** | `DE.CM-01` / `DE.AE-02` | Continuous network/endpoint monitoring and threat intelligence correlation. | Wazuh agent on `window-logs` captured telemetry and matched `okx.com` against CTI feeds (75% confidence). |
+| **Respond (Analysis)** | `RS.AN-03` | Perform root-cause analysis and validate indicators of compromise (IOCs). | Verified burst timing (`0.115 ms`), cross-checked domain reputation on VirusTotal, and scoped affected Windows 10 host. |
+| **Respond (Mitigation)** | `RS.MI-01` / `RS.MI-02` | Contain and eradicate unauthorized network connections or browser extensions. | Defined endpoint process inspection, DNS sinkholing, and Windows Defender scanning steps (Section 6). |
+| **Recover & Improve** | `RC.RP-01` / `ID.IM-04` | Tune SIEM detection logic and update security baselines post-incident. | Documented custom Wazuh rule tuning to reduce false-positive alert fatigue while preserving audit logs. |
+
+---
+
+## 5. Step-by-Step Technical Remediation & Hardening (For IT Team)
+
+### Step 1: Endpoint Process & DNS Verification (`Windows 10`)
+Run PowerShell as Administrator on `window-logs` to identify the exact process and active DNS cache entries linked to `okx.com`:
+```powershell
+# Check local DNS cache for okx.com records
+Get-DnsClientCache | Where-Object { $_.Entry -like "*okx.com*" }
+
+# Inspect active network connections and owning Process IDs (PIDs)
+Get-NetTCPConnection -State Established | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, OwningProcess
+```
+
+---
+
+## 6. Remediation & Hardening Action Plan
 
 | Priority | Action Item | Assigned Team | Target SLA | Verification / Audit Artifact |
 | :---: | :--- | :--- | :---: | :--- |
@@ -74,7 +109,7 @@ Over the 7-day monitoring period ending **December 30, 2026**, Wazuh SIEM contin
 
 ---
 
-## 5. Audit & Compliance Attestation
+## 7. Audit & Compliance Attestation
 
 * **Chain of Custody & Integrity:** Telemetry was ingested directly from the `window-logs` Wazuh agent over encrypted TLS transport and exported verbatim from the Wazuh Indexer (`wazuh-alerts-*`) [0.1.3].
 * **Git Repository Security Notice:** Sensitive internal IP addresses and user credentials have been excluded from this summary report. Raw CSV exports containing internal host metadata should be stored in restricted audit storage rather than public Git branches.
